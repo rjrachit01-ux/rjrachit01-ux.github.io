@@ -782,8 +782,8 @@ firebase.analytics();
     <div class="et4"><span class="erule" style="margin-top:6px;">────────────────────</span></div>
     <div class="et5">
       <div class="ectas">
-        <button class="ebtn" onclick="obPrevPage='entry';gp('onboard')">Enter</button>
-        <button class="eskip" onclick="gp('home')">Skip intro</button>
+        <button class="ebtn" onclick="obPrevPage='entry';(localStorage.getItem('myCardId')||localStorage.getItem('obSkipped'))?gp('home'):gp('onboard')">Enter</button>
+        <button class="eskip" onclick="localStorage.setItem('obSkipped','1');gp('home')">Skip intro</button>
       </div>
     </div>
   </div>
@@ -797,7 +797,7 @@ firebase.analytics();
 <div id="pg-onboard" class="page">
   <div class="ob-nav-row">
     <button class="ob-back" onclick="gp(obPrevPage||'entry')">← Back</button>
-    <button class="ob-skip-sm" onclick="gp(obPrevPage==='gallery'?'gallery':'home')">Skip →</button>
+    <button class="ob-skip-sm" onclick="localStorage.setItem('obSkipped','1');gp(obPrevPage==='gallery'?'gallery':'home')">Skip →</button>
   </div>
   <div class="ob-credit" style="position:absolute;top:20px;right:24px;display:flex;align-items:center;gap:6px;">
     <div class="ob-credit-i" id="ob-ci">i</div>
