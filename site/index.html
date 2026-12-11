@@ -810,7 +810,7 @@ firebase.analytics();
   <div class="ob-wrap">
     <div id="vc-el" class="vc" style="background:#18181b;color:#f9f7f2;">
       <div class="vc-top"><span class="vc-site">Rachit Patni</span><span class="vc-num" id="vc-num"></span></div>
-      <div><div class="vc-name" id="vc-name">Your name</div><div class="vc-role" id="vc-role">Visitor</div></div>
+      <div><div class="vc-name" id="vc-name">Your name</div><div class="vc-role" id="vc-role"></div></div>
       <div class="vc-date" id="vc-date"></div>
     </div>
     <div id="ob-form-el">
@@ -1701,7 +1701,7 @@ function initOb(){
   ['inp-n','inp-r'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('ob-welcome').textContent='Welcome';
   document.getElementById('vc-name').textContent='Your name';
-  document.getElementById('vc-role').textContent='Visitor';
+  document.getElementById('vc-role').textContent='';
   document.getElementById('ob-sub').disabled=true;
   document.getElementById('ob-form-el').style.display='block';
   document.getElementById('ob-saved').style.display='none';
@@ -1719,7 +1719,7 @@ function obUpd(){
   const n=document.getElementById('inp-n').value||'Your name';
   const r=document.getElementById('inp-r').value.trim();
   document.getElementById('vc-name').textContent=n;
-  document.getElementById('vc-role').textContent=r||'Visitor';
+  document.getElementById('vc-role').textContent=r;
   document.getElementById('ob-sub').disabled=!document.getElementById('inp-n').value.trim();
 }
 function obCol(btn,bg,tx){
@@ -1737,7 +1737,7 @@ function obSubmit(){
   document.getElementById('ob-sub').disabled=true;
   db.collection('visitors').get().then(snap=>{
     const num=snap.size+1;
-    const entry={id:myId,name:n,role:r||null,num,colour:cm[obClr.bg]||'ink',colourBg:obClr.bg,colourText:obClr.tx,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),ts:firebase.firestore.FieldValue.serverTimestamp()};
+    const entry={id:myId,name:n,role:r||'Visitor',num,colour:cm[obClr.bg]||'ink',colourBg:obClr.bg,colourText:obClr.tx,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),ts:firebase.firestore.FieldValue.serverTimestamp()};
     return db.collection('visitors').doc(myId).set(entry);
   }).then(()=>{
     localStorage.setItem('myCardId',myId);
