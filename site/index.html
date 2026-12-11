@@ -804,7 +804,7 @@ firebase.analytics();
     <span class="ob-credit-text" id="ob-ct">Inspired by <a href="https://x.com/joshpuckett" target="_blank" rel="noopener" style="color:var(--tct)">@joshpuckett</a> · interfacecraft.dev</span>
   </div>
   <div class="ob-top">
-    <h1 class="ob-welcome">Welcome, visitor.</h1>
+    <h1 class="ob-welcome" id="ob-welcome">Welcome</h1>
     <p class="ob-sub">Hope you enjoy your time here.</p>
   </div>
   <div class="ob-wrap">
@@ -815,7 +815,7 @@ firebase.analytics();
     </div>
     <div id="ob-form-el">
       <div class="ob-form-wrap">
-        <div class="ob-field"><label for="inp-n">Your name *</label><input id="inp-n" type="text" placeholder="e.g. Alex Chen" maxlength="40" oninput="obUpd()" autocomplete="off"></div>
+        <div class="ob-field"><label for="inp-n">Your name *</label><input id="inp-n" type="text" placeholder="e.g. Alex Chen" maxlength="40" oninput="obUpd();const _n=this.value.trim();document.getElementById('ob-welcome').textContent=_n?'Welcome, '+_n:'Welcome'" autocomplete="off"></div>
         <div class="ob-field"><label for="inp-r">Your role <span style="opacity:.6">(optional — appears on card)</span></label><input id="inp-r" type="text" placeholder="e.g. Hiring manager, designer, curious human" maxlength="50" oninput="obUpd()" autocomplete="off"></div>
         <div class="ob-field">
           <span class="lm" style="font-size:12px">Card colour</span>
@@ -1699,6 +1699,7 @@ function initOb(){
   document.getElementById('vc-num').textContent='#???';
   document.getElementById('vc-date').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
   ['inp-n','inp-r'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('ob-welcome').textContent='Welcome';
   document.getElementById('vc-name').textContent='Your name';
   document.getElementById('vc-role').textContent='Visitor';
   document.getElementById('ob-sub').disabled=true;
